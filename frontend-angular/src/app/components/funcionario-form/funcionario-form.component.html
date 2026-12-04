@@ -1,0 +1,148 @@
+<div class="card shadow-sm form-card" [class.em-edicao]="emEdicao">
+  <div class="card-header bg-white d-flex align-items-center justify-content-between py-3">
+    <h2 class="h6 fw-semibold mb-0">
+      {{ emEdicao ? 'Editar funcionário' : 'Novo funcionário' }}
+    </h2>
+    @if (emEdicao) {
+      <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" (click)="limpar()">
+        Cancelar edição
+      </button>
+    }
+  </div>
+
+  <div class="card-body">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="mb-3">
+        <label for="nome" class="form-label small fw-medium">
+          Nome completo <span class="text-danger">*</span>
+        </label>
+        <input
+          type="text"
+          id="nome"
+          formControlName="nome"
+          class="form-control"
+          [class.is-invalid]="erroCampo('nome')"
+          placeholder="Ex.: Mariana Souza Lima"
+          autocomplete="off"
+          (input)="limparErroServidor('nome')"
+        />
+        @if (erroCampo('nome')) {
+          <div class="invalid-feedback">{{ erroCampo('nome') }}</div>
+        }
+      </div>
+
+      <div class="row g-3 mb-1">
+        <div class="col-sm-6">
+          <label for="dataAdmissao" class="form-label small fw-medium">
+            Data de admissão <span class="text-danger">*</span>
+          </label>
+          <input
+            type="date"
+            id="dataAdmissao"
+            formControlName="dataAdmissao"
+            class="form-control tabular"
+            [class.is-invalid]="erroCampo('dataAdmissao')"
+            (change)="limparErroServidor('dataAdmissao')"
+          />
+          @if (erroCampo('dataAdmissao')) {
+            <div class="invalid-feedback">{{ erroCampo('dataAdmissao') }}</div>
+          }
+        </div>
+        <div class="col-sm-6">
+          <label for="dataDemissao" class="form-label small fw-medium">Data de demissão</label>
+          <input
+            type="date"
+            id="dataDemissao"
+            formControlName="dataDemissao"
+            class="form-control tabular"
+            [class.is-invalid]="erroCampo('dataDemissao')"
+            (change)="limparErroServidor('dataDemissao')"
+          />
+          @if (erroCampo('dataDemissao')) {
+            <div class="invalid-feedback">{{ erroCampo('dataDemissao') }}</div>
+          }
+        </div>
+      </div>
+      <div class="form-text mb-3">Deixe a demissão em branco para funcionários ativos.</div>
+
+      @if (diasTrabalhados) {
+        <div class="calc-box d-flex justify-content-between align-items-baseline px-3 py-2 mb-3">
+          <span class="small text-secondary">Dias trabalhados no período</span>
+          <strong class="tabular">{{ diasTrabalhados }}</strong>
+        </div>
+      }
+
+      <div class="row g-3 mb-3">
+        <div class="col-sm-6">
+          <label for="horaInicio" class="form-label small fw-medium">
+            Início do expediente <span class="text-danger">*</span>
+          </label>
+          <input
+            type="time"
+            id="horaInicio"
+            formControlName="horaInicio"
+            class="form-control tabular"
+            [class.is-invalid]="erroCampo('horaInicio')"
+            (input)="limparErroServidor('horaInicio')"
+          />
+          @if (erroCampo('horaInicio')) {
+            <div class="invalid-feedback">{{ erroCampo('horaInicio') }}</div>
+          }
+        </div>
+        <div class="col-sm-6">
+          <label for="horaFim" class="form-label small fw-medium">
+            Fim do expediente <span class="text-danger">*</span>
+          </label>
+          <input
+            type="time"
+            id="horaFim"
+            formControlName="horaFim"
+            class="form-control tabular"
+            [class.is-invalid]="erroCampo('horaFim')"
+            (input)="limparErroServidor('horaFim')"
+          />
+          @if (erroCampo('horaFim')) {
+            <div class="invalid-feedback">{{ erroCampo('horaFim') }}</div>
+          }
+        </div>
+      </div>
+
+      @if (horasPorDia) {
+        <div class="calc-box d-flex justify-content-between align-items-baseline px-3 py-2 mb-3">
+          <span class="small text-secondary">Horas trabalhadas por dia</span>
+          <strong class="tabular">{{ horasPorDia }}</strong>
+        </div>
+      }
+
+      <div class="mb-4">
+        <label for="periodicidadeFechamento" class="form-label small fw-medium">
+          Periodicidade do fechamento <span class="text-danger">*</span>
+        </label>
+        <select
+          id="periodicidadeFechamento"
+          formControlName="periodicidadeFechamento"
+          class="form-select"
+          [class.is-invalid]="erroCampo('periodicidadeFechamento')"
+          (change)="limparErroServidor('periodicidadeFechamento')"
+        >
+          <option value="">Selecione uma opção</option>
+          @for (opcao of periodicidades; track opcao) {
+            <option [value]="opcao">{{ opcao }}</option>
+          }
+        </select>
+        @if (erroCampo('periodicidadeFechamento')) {
+          <div class="invalid-feedback">{{ erroCampo('periodicidadeFechamento') }}</div>
+        }
+      </div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary flex-grow-1">
+          {{ emEdicao ? 'Salvar alterações' : 'Cadastrar funcionário' }}
+        </button>
+        <button type="button" class="btn btn-outline-secondary" (click)="limpar()">
+          Limpar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,42 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: crud-funcionarios-mongo
+    restart: unless-stopped
+    ports:
+      - "${MONGO_PORT:-27017}:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  backend:
+    build:
+      context: ./backend
+    container_name: crud-funcionarios-backend
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongo:27017/crud_funcionarios}
+    ports:
+      - "${BACKEND_PORT:-3000}:3000"
+
+  frontend-angular:
+    build:
+      context: ./frontend-angular
+    container_name: crud-funcionarios-angular
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${ANGULAR_PORT:-4200}:80"
+
+volumes:
+  mongo_data:

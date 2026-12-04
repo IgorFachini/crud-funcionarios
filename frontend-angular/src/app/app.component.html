@@ -1,0 +1,123 @@
+<header class="bg-white border-bottom py-3">
+  <div class="container-xl">
+    <h1 class="h5 fw-semibold mb-0">Controle de funcionários</h1>
+    <p class="small text-secondary mb-0">
+      Cadastro de admissões, jornadas diárias e ciclos de fechamento
+    </p>
+  </div>
+</header>
+
+<main class="container-xl py-4">
+  @if (alerta) {
+    <div
+      class="alert alert-dismissible fade show py-2 px-3 mb-3"
+      [class.alert-success]="alerta.tipo === 'success'"
+      [class.alert-danger]="alerta.tipo === 'danger'"
+      role="alert"
+    >
+      {{ alerta.texto }}
+      <button type="button" class="btn-close py-2" aria-label="Fechar" (click)="alerta = null"></button>
+    </div>
+  }
+
+  <div class="row g-4 align-items-start">
+    <section class="col-xl-4 col-lg-5">
+      <app-funcionario-form
+        [emEdicao]="emEdicao"
+        [errosServidor]="errosServidor"
+        (salvar)="abrirModalSalvar($event)"
+        (cancelarEdicao)="cancelarEdicao()"
+      />
+    </section>
+
+    <section class="col-xl-8 col-lg-7">
+      <app-funcionario-table
+        [funcionarios]="funcionarios"
+        [carregando]="carregando"
+        [idEmEdicao]="emEdicao?.id ?? null"
+        (editar)="selecionarParaEdicao($event)"
+        (excluir)="pendenteExcluir = $event"
+      />
+    </section>
+  </div>
+</main>
+
+<app-confirm-modal
+  [aberto]="pendenteSalvar !== null"
+  [titulo]="emEdicao ? 'Confirmar alterações' : 'Confirmar cadastro'"
+  [textoConfirmar]="emEdicao ? 'Confirmar alterações' : 'Confirmar cadastro'"
+  textoCancelar="Voltar"
+  variante="primary"
+  [carregando]="salvando"
+  (confirmar)="confirmarSalvar()"
+  (cancelar)="pendenteSalvar = null"
+>
+  @if (pendenteSalvar) {
+    <p class="mb-3">
+      {{
+        emEdicao
+          ? 'Deseja realmente salvar as alterações deste funcionário?'
+          : 'Deseja realmente cadastrar este funcionário com os dados abaixo?'
+      }}
+    </p>
+
+    <ul class="list-group list-group-flush border rounded small">
+      <li class="list-group-item d-flex justify-content-between gap-3">
+        <span class="text-secondary">Nome</span>
+        <strong class="text-end">{{ pendenteSalvar.nome }}</strong>
+      </li>
+      <li class="list-group-item d-flex justify-content-between gap-3">
+        <span class="text-secondary">Data de admissão</span>
+        <strong class="tabular">{{ formatarData(pendenteSalvar.dataAdmissao) }}</strong>
+      </li>
+      <li class="list-group-item d-flex justify-content-between gap-3">
+        <span class="text-secondary">Data de demissão</span>
+        <strong class="tabular">
+          {{ pendenteSalvar.dataDemissao ? formatarData(pendenteSalvar.dataDemissao) : 'Ativo (não informada)' }}
+        </strong>
+      </li>
+      @if (diasPendente) {
+        <li class="list-group-item d-flex justify-content-between gap-3">
+          <span class="text-secondary">Dias trabalhados</span>
+          <strong class="tabular">{{ diasPendente }}</strong>
+        </li>
+      }
+      <li class="list-group-item d-flex justify-content-between gap-3">
+        <span class="text-secondary">Expediente</span>
+        <strong class="tabular">{{ pendenteSalvar.horaInicio }} às {{ pendenteSalvar.horaFim }}</strong>
+      </li>
+      <li class="list-group-item d-flex justify-content-between gap-3">
+        <span class="text-secondary">Horas por dia</span>
+        <strong class="tabular">{{ horasPendente }}</strong>
+      </li>
+      <li class="list-group-item d-flex justify-content-between gap-3">
+        <span class="text-secondary">Fechamento</span>
+        <strong>{{ pendenteSalvar.periodicidadeFechamento }}</strong>
+      </li>
+    </ul>
+  }
+</app-confirm-modal>
+
+<app-confirm-modal
+  [aberto]="pendenteExcluir !== null"
+  titulo="Confirmar exclusão"
+  textoConfirmar="Excluir funcionário"
+  textoCancelar="Cancelar"
+  variante="danger"
+  [carregando]="excluindo"
+  (confirmar)="confirmarExclusao()"
+  (cancelar)="pendenteExcluir = null"
+>
+  @if (pendenteExcluir) {
+    <p class="mb-3">
+      Deseja realmente excluir este funcionário? O registro será removido permanentemente.
+    </p>
+    <div class="alert alert-danger mb-0 py-2 px-3">
+      <div class="fw-semibold">{{ pendenteExcluir.nome }}</div>
+      <div class="small tabular">
+        Admissão: {{ formatarData(pendenteExcluir.dataAdmissao) }} | Fechamento:
+        {{ pendenteExcluir.periodicidadeFechamento }}
+      </div>
+    </div>
+  }
+</app-confirm-modal>

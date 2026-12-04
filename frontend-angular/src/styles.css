@@ -1,0 +1,43 @@
+body {
+  background-color: #f5f7f9;
+  color: #1e293b;
+  font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+}
+
+.form-card {
+  border-top: 3px solid #0f5c6e;
+}
+
+.form-card.em-edicao {
+  border-top-color: #b45309;
+}
+
+.btn-primary {
+  --bs-btn-bg: #0f5c6e;
+  --bs-btn-border-color: #0f5c6e;
+  --bs-btn-hover-bg: #0b4857;
+  --bs-btn-hover-border-color: #0b4857;
+  --bs-btn-active-bg: #093b47;
+  --bs-btn-active-border-color: #093b47;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #0f5c6e;
+  box-shadow: 0 0 0 0.2rem rgba(15, 92, 110, 0.15);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-box {
+  background-color: #f1f6f8;
+  border: 1px solid #d4e4ea;
+  border-radius: 0.375rem;
+  color: #0f5c6e;
+}
+
+.table tbody tr.linha-edicao {
+  --bs-table-bg: #fffbeb;
+}
