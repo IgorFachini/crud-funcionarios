@@ -1,0 +1,14 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/crud-funcionarios-angular/browser",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://crud-funcionarios-api.onrender.com/api/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
